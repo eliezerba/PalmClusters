@@ -7,7 +7,7 @@ const SITE_NAMES_HE = {
   'Ein Shachak': 'עין שחק', 'Ein Sharav': 'עין שרב', 'Ein Tamar (Ein Arus)': 'עין תמר (עין ערוס)', 'Ein Tamid': 'עין תמיד', 'Ein Yahav': 'עין יהב',
   'Ein Yamluach': 'עין ימלוח', 'Ein Zik': 'עין זיק', 'Ein Zin - Ein Akrabim': 'עין צין – עין עקרבים', 'Evrona': 'עברונה', 'Hatira': 'חתירה',
   'Melehat Sdom': 'מלחת סדום', 'Mishash': 'משאש', 'Mitnan': 'מתנן', 'Nahal Eatz': 'נחל עץ', 'Nahal Ramon': 'נחל רמון', 'Racham': 'רחם',
-  'Sapiriya': 'ספיריה', 'Zikim': 'זיקים', 'Sdom': 'סדום', 'Sahronim': 'סהרונים',
+  'Sapir Gader': 'ספיר גדר', 'Sapiriya': 'ספיריה', 'Zikim': 'זיקים', 'Sdom': 'סדום', 'Sahronim': 'סהרונים',
 };
 // The change log is written in Hebrew by import_version.py; in Hebrew, the area names inside it are shown in Hebrew too.
 let LANG = 'en';
