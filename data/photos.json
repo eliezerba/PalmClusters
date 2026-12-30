@@ -255,25 +255,25 @@
     "group": "עינות יהב",
     "name": "עינות יהב 1.jpeg",
     "path": "photos/1f04006393f32957.jpg",
-    "location": "Ein yahav"
+    "location": "Ein Yahav"
   },
   {
     "group": "עינות יהב",
     "name": "עינות יהב 2.jpeg",
     "path": "photos/60a9a834d18bb066.jpg",
-    "location": "Ein yahav"
+    "location": "Ein Yahav"
   },
   {
     "group": "עינות יהב",
     "name": "עינות יהב 3.jpeg",
     "path": "photos/71188879c38d1bb6.jpg",
-    "location": "Ein yahav"
+    "location": "Ein Yahav"
   },
   {
     "group": "עינות יהב",
     "name": "עינות יהב 4.jpeg",
     "path": "photos/3629630880b72c9d.jpg",
-    "location": "Ein yahav"
+    "location": "Ein Yahav"
   },
   {
     "group": "עין תמר",
@@ -346,5 +346,143 @@
     "name": "עין פלוטית 2.JPG",
     "path": "photos/7ace1f5b6781a281.jpg",
     "location": "Ein Plutit"
+  },
+  {
+    "group": "עין גדרון",
+    "name": "עין גדרון 1.JPG",
+    "path": "photos/324e17c4957b9f10.jpg",
+    "location": "Ein Gidron"
+  },
+  {
+    "group": "עין גדרון",
+    "name": "עין גדרון 2.JPG",
+    "path": "photos/9347f4056f320d9d.jpg",
+    "location": "Ein Gidron"
+  },
+  {
+    "group": "עין גדרון",
+    "name": "עין גדרון 3.jpg",
+    "path": "photos/2e27c28292271621.jpg",
+    "location": "Ein Gidron"
+  },
+  {
+    "group": "עין גדרון",
+    "name": "עין גדרון 4.jpg",
+    "path": "photos/2729d5925a53b301.jpg",
+    "location": "Ein Gidron"
+  },
+  {
+    "group": "ספיריה",
+    "name": "ספיריה.jpeg",
+    "path": "photos/89bf1d09e841006a.jpg",
+    "location": "Sapiriya"
+  },
+  {
+    "group": "ספיריה",
+    "name": "ספיריה 1.jpeg",
+    "path": "photos/9db0f6698879deb4.jpg",
+    "location": "Sapiriya"
+  },
+  {
+    "group": "ספיריה",
+    "name": "ספיריה 2.jpeg",
+    "path": "photos/77f22fee065b892b.jpg",
+    "location": "Sapiriya"
+  },
+  {
+    "group": "עין ימלוח",
+    "name": "עין ימלוח.jpg",
+    "path": "photos/b35ec0f0508923dc.jpg",
+    "location": "Ein Yamluach"
+  },
+  {
+    "group": "עין ימלוח",
+    "name": "עין ימלוח 1.JPG",
+    "path": "photos/98042c095fd15b41.jpg",
+    "location": "Ein Yamluach"
+  },
+  {
+    "group": "עין ימלוח",
+    "name": "עין ימלוח 2.JPG",
+    "path": "photos/1e50fb6728fc02b6.jpg",
+    "location": "Ein Yamluach"
+  },
+  {
+    "group": "עין תמיד",
+    "name": "התחתרות.jpg",
+    "path": "photos/0ddc0abb43f776cb.jpg",
+    "location": "Ein Tamid"
+  },
+  {
+    "group": "עין תמיד",
+    "name": "DJI_0850.JPG",
+    "path": "photos/55040f1cf9f6a39c.jpg",
+    "location": "Ein Tamid"
+  },
+  {
+    "group": "עין תמיד",
+    "name": "20200421_083607.jpg",
+    "path": "photos/e14ac58235a67556.jpg",
+    "location": "Ein Tamid"
+  },
+  {
+    "group": "עין שביב",
+    "name": "DJI_0601.JPG",
+    "path": "photos/266cda07e57856bd.jpg",
+    "location": "Ein Zik"
+  },
+  {
+    "group": "עין שביב",
+    "name": "DJI_0597.JPG",
+    "path": "photos/5536fb29b37e7a49.jpg",
+    "location": "Ein Zik"
+  },
+  {
+    "group": "עין שביב",
+    "name": "DJI_0591.JPG",
+    "path": "photos/6cb6743f81769809.jpg",
+    "location": "Ein Zik"
+  },
+  {
+    "group": "עין שביב",
+    "name": "DJI_0590.JPG",
+    "path": "photos/8a6cd8a61eb202ab.jpg",
+    "location": "Ein Zik"
+  },
+  {
+    "group": "עין שביב",
+    "name": "DJI_0586.JPG",
+    "path": "photos/5fa43c6138ced611.jpg",
+    "location": "Ein Zik"
+  },
+  {
+    "group": "עין שביב",
+    "name": "DJI_0584.JPG",
+    "path": "photos/a5435448c5ddf3e5.jpg",
+    "location": "Ein Zik"
+  },
+  {
+    "group": "נחל רמון",
+    "name": "20261102_114149.jpg",
+    "path": "photos/fe8590a8e5dd115a.jpg",
+    "location": "Nahal Ramon"
+  },
+  {
+    "group": "נחל רמון",
+    "name": "20261102_114157.jpg",
+    "path": "photos/206eb0ba00b79b94.jpg",
+    "location": "Nahal Ramon"
+  },
+  {
+    "group": "נחל רמון",
+    "name": "20261102_115351.jpg",
+    "path": "photos/dc63f27086784af1.jpg",
+    "location": "Nahal Ramon"
+  },
+  {
+    "group": "נחל רמון",
+    "name": "20261102_115450.jpg",
+    "path": "photos/ac678c84460d51d5.jpg",
+    "location": "Nahal Ramon"
   }
 ]
