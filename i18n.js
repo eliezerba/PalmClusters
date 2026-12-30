@@ -22,8 +22,8 @@ function setLanguage(lang) {
   for (const e of document.querySelectorAll('[data-he]')) { e.dataEn ??= e.innerHTML; e.innerHTML = tr(e.dataEn, e.dataset.he); }
   for (const [key, attr] of [['data-he-label', 'aria-label'], ['data-he-title', 'title'], ['data-he-placeholder', 'placeholder']])
     for (const e of document.querySelectorAll(`[${key}]`)) { const en = (e.attrsEn ??= {}); en[attr] ??= e.getAttribute(attr); e.setAttribute(attr, tr(en[attr], e.getAttribute(key))); }
-  const b = document.getElementById('lang'); b.textContent = tr('עברית', 'English'); b.lang = tr('he', 'en');
+  for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === lang);
   document.title = tr('Palm trees cluster | Bustanim research dashboard', 'דקליות | לוח מחקר בוסתנים');
   for (const f of onLanguage) f();
 }
-document.getElementById('lang').onclick = () => { setLanguage(LANG === 'he' ? 'en' : 'he'); remember('lang', LANG); };
+for (const b of document.querySelectorAll('[data-lang]')) b.onclick = () => { setLanguage(b.dataset.lang); remember('lang', LANG); };
