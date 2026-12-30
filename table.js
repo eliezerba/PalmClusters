@@ -5,22 +5,22 @@
   const extra = (rows, known) => [...new Set(rows.flatMap(Object.keys))].filter(k => !known.includes(k)).map(k => ({ k, t: k }));
   const num = true;
   const pointRows = points.map(f => ({ ...f.properties, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] }));
-  const notes = { k: 'notes', t: 'Notes / הערות', wide: true };
+  const notes = { k: 'notes', t: 'Notes / הערות', he: 'הערות', wide: true };
   const VIEWS = {
     points: {
       id: 'id', rows: pointRows, area: r => r.location,
-      cols: [{ k: 'id', t: 'ID', num }, { k: 'location', t: 'Area' }, { k: 'lat', t: 'Latitude', num }, { k: 'lon', t: 'Longitude', num }, { k: 'crowns', t: 'Crowns', num },
+      cols: [{ k: 'id', t: 'ID', he: 'מספר', num }, { k: 'location', t: 'Area', he: 'אזור' }, { k: 'lat', t: 'Latitude', he: 'קו רוחב', num }, { k: 'lon', t: 'Longitude', he: 'קו אורך', num }, { k: 'crowns', t: 'Crowns', he: 'כותרות', num },
         ...extra(pointRows, ['id', 'location', 'lat', 'lon', 'crowns', 'notes']), notes],
     },
     areas: {
       id: 'location', rows: areas, area: r => r.location,
-      cols: [{ k: 'location', t: 'Area' }, { k: 'count', t: 'Points', num }, { k: 'crowns', t: 'Crowns', num }, { k: 'crowns_no_coordinates', t: 'Crowns without coordinates', num }, { k: 'photos', t: 'Photos', num },
+      cols: [{ k: 'location', t: 'Area', he: 'אזור' }, { k: 'count', t: 'Points', he: 'נקודות', num }, { k: 'crowns', t: 'Crowns', he: 'כותרות', num }, { k: 'crowns_no_coordinates', t: 'Crowns without coordinates', he: 'כותרות בלי נ״צ', num }, { k: 'photos', t: 'Photos', he: 'תמונות', num },
         ...extra(areas, ['location', 'count', 'crowns', 'crowns_no_coordinates', 'photos', 'notes', 'links', 'area_ha', 'bounds']), notes],
     },
     versions: {
       rows: changes.map(c => ({ ...c, Date: versions.find(v => v.Version === c.Version).Date })), area: r => r.Area,
-      cols: [{ k: 'Version', t: 'Version', num }, { k: 'Date', t: 'Date' }, { k: 'Change', t: 'Change' }, { k: 'Area', t: 'Area' }, { k: 'Detail', t: 'Detail' }, { k: 'Point IDs', t: 'Point IDs', wide: true }],
-      sort: 'Version', dir: -1,
+      cols: [{ k: 'Version', t: 'Version', he: 'גרסה', num }, { k: 'Date', t: 'Date', he: 'תאריך' }, { k: 'Change', t: 'Change', he: 'שינוי' }, { k: 'Area', t: 'Area', he: 'אזור' }, { k: 'Detail', t: 'Detail', he: 'פירוט' }, { k: 'Point IDs', t: 'Point IDs', he: 'מספרי נקודות', wide: true }],
+      sort: 'Version', he: 'גרסה', dir: -1,
     },
   };
   let view = 'points', current = null, ring = null, shown = [];
@@ -42,23 +42,25 @@
     const v = r[c.k];
     if (v == null || v === '') return '';
     if (c.k === 'lat' || c.k === 'lon') return v.toFixed(6);
-    if (view === 'areas' && c.k === 'count' && v) return `<button class="link" data-points="${esc(r.location)}" title="List these points">${v}</button>`;
-    if (view === 'areas' && c.k === 'photos' && v) return `<button class="link" data-photos="${esc(r.location)}" title="Show photographs">${v}</button>`;
+    if (view === 'areas' && c.k === 'count' && v) return `<button class="link" data-points="${esc(r.location)}" title="${tr('List these points', 'הצגת הנקודות')}">${v}</button>`;
+    if (view === 'areas' && c.k === 'photos' && v) return `<button class="link" data-photos="${esc(r.location)}" title="${tr('Show photographs', 'הצגת התמונות')}">${v}</button>`;
+    if (c.k === 'location' || c.k === 'Area') return esc(areaName(v));
+    if (c.k === 'Detail') return esc(String(v).replace(/קודם: (.+)$/, (_, n) => 'קודם: ' + areaName(n)));
     return esc(v);
   };
   function draw() {
     const V = VIEWS[view], q = $('tableSearch').value.trim().toLowerCase(), area = $('tableArea').value, only = $('tableNotes').checked && view !== 'versions';
-    shown = V.rows.filter(r => (!area || V.area(r) === area) && (!only || r.notes) && (!q || V.cols.some(c => String(r[c.k] ?? '').toLowerCase().includes(q))));
+    shown = V.rows.filter(r => (!area || V.area(r) === area) && (!only || r.notes) && (!q || (V.area(r) && areaMatches(V.area(r), q)) || V.cols.some(c => String(r[c.k] ?? '').toLowerCase().includes(q))));
     const key = V.sort ?? V.cols[0].k, dir = V.dir ?? 1, blank = v => v == null || v === '';
     shown.sort((a, b) => {
-      const x = a[key], y = b[key];
+      const named = key === 'location' || key === 'Area', x = named ? areaName(a[key]) : a[key], y = named ? areaName(b[key]) : b[key];
       if (blank(x) || blank(y)) return blank(x) - blank(y);
       return dir * (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y)));
     });
-    thead.innerHTML = '<tr>' + V.cols.map(c => `<th class="${c.num ? 'num' : ''}" aria-sort="${c.k === key ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-sort="${esc(c.k)}">${esc(c.t)}</button></th>`).join('') + '</tr>';
+    thead.innerHTML = '<tr>' + V.cols.map(c => `<th class="${c.num ? 'num' : ''}" aria-sort="${c.k === key ? (dir > 0 ? 'ascending' : 'descending') : 'none'}"><button data-sort="${esc(c.k)}">${esc(tr(c.t, c.he ?? c.t))}</button></th>`).join('') + '</tr>';
     tbody.innerHTML = shown.map((r, i) => `<tr data-i="${i}" ${V.id ? 'tabindex="0"' : ''} class="${r.notes ? 'noted ' : ''}${V.id && r[V.id] === current ? 'selected' : ''}">` + V.cols.map(c => `<td class="${c.num ? 'num' : ''}${c.wide ? ' wide' : ''}" dir="auto">${cell(r, c)}</td>`).join('') + '</tr>').join('')
-      || `<tr><td class="empty" colspan="${V.cols.length}">No rows match these filters.</td></tr>`;
-    $('tableCount').textContent = shown.length === V.rows.length ? `${fmt(shown.length)} rows` : `${fmt(shown.length)} of ${fmt(V.rows.length)} rows`;
+      || `<tr><td class="empty" colspan="${V.cols.length}">${tr('No rows match these filters.', 'אין שורות שמתאימות לסינון.')}</td></tr>`;
+    $('tableCount').textContent = shown.length === V.rows.length ? `${fmt(shown.length)} ${tr('rows', 'שורות')}` : tr(`${fmt(shown.length)} of ${fmt(V.rows.length)} rows`, `${fmt(shown.length)} מתוך ${fmt(V.rows.length)} שורות`);
   }
   function clearRing() { if (ring) { map.removeLayer(ring); ring = null; } }
   function mark() { for (const tr of tbody.rows) tr.classList.toggle('selected', !!VIEWS[view].id && shown[tr.dataset.i]?.[VIEWS[view].id] === current); }
@@ -88,7 +90,6 @@
     a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
 
-  $('tableArea').innerHTML = '<option value="">All areas</option>' + areas.map(a => `<option>${esc(a.location)}</option>`).join('');
   $('tableToggle').onclick = () => toggle(!isOpen());
   for (const b of panel.querySelectorAll('[data-view]')) b.onclick = () => { setView(b.dataset.view); isOpen() ? draw() : toggle(true); };
   $('tableSearch').oninput = $('tableArea').onchange = $('tableNotes').onchange = draw;
@@ -115,7 +116,7 @@
   function maximize(on) {
     if (on && !isOpen()) toggle(true);
     panel.parentElement.classList.toggle('table-max', on);
-    const b = $('tableMax'), t = on ? 'Back to map and table' : 'Enlarge the table';
+    const b = $('tableMax'), t = on ? tr('Back to map and table', 'חזרה למפה ולטבלה') : tr('Enlarge the table', 'הגדלת הטבלה');
     b.setAttribute('aria-pressed', on); b.textContent = on ? '⤡' : '⤢'; b.title = t; b.setAttribute('aria-label', t);
     map?.invalidateSize();
   }
@@ -133,7 +134,16 @@
   $('tableMax').onclick = () => maximize($('tableMax').getAttribute('aria-pressed') !== 'true');
   $('tableClose').onclick = () => toggle(false);
   $('reset').addEventListener('click', () => { current = null; clearRing(); mark(); });
-  $('methodVersions').innerHTML = '<h3>Versions</h3><ul class="versions">' + [...versions].reverse().map(v => `<li><a href="${esc(v.file)}" download>Version ${v.Version}</a> · ${esc(v.Date)}<br><span class="small">Source: ${esc(v['Source file'])}</span></li>`).join('') + '</ul>';
-  document.querySelector('.status').textContent = `Bustanim · Data version ${versions.at(-1).Version}, ${versions.at(-1).Date}`;
+  // Everything here that holds text is redrawn when the language changes
+  onLanguage.push(() => {
+    const chosen = $('tableArea').value, last = versions.at(-1);
+    $('tableArea').innerHTML = `<option value="">${tr('All areas', 'כל האזורים')}</option>` + [...areas].sort((a, b) => areaName(a.location).localeCompare(areaName(b.location), LANG)).map(a => `<option value="${esc(a.location)}">${esc(areaName(a.location))}</option>`).join('');
+    $('tableArea').value = chosen;
+    $('methodVersions').innerHTML = `<h3>${tr('Versions', 'גרסאות')}</h3><ul class="versions">` + [...versions].reverse().map(v => `<li><a href="${esc(v.file)}" download>${tr('Version', 'גרסה')} ${v.Version}</a> · ${esc(v.Date)}<br><span class="small">${tr('Source:', 'מקור:')} <bdi>${esc(v['Source file'])}</bdi></span></li>`).join('') + '</ul>';
+    document.querySelector('.status').textContent = tr(`Bustanim · Data version ${last.Version}, ${last.Date}`, `בוסתנים · גרסת נתונים ${last.Version}, ${last.Date}`);
+    maximize($('tableMax').getAttribute('aria-pressed') === 'true');
+    if (isOpen()) draw();
+  });
   setView('points');
 })();
+setLanguage(new URLSearchParams(location.search).get('lang') === 'he' || (!location.search.includes('lang=') && remember('lang') === 'he') ? 'he' : 'en');
